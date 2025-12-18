@@ -1,4 +1,12 @@
 # Créer un serveur Node
+<div align="center">
+<img width="30%" src="./documentation/nodejs.png"/>
+</div>
+
+Sommaire :
+
+[[_TOC_]]
+
 ## Télécharger Node
 Pour pouvoir créer un projet node et utiliser le gestionnaire de package npm il faudra [télécharger NodeJs](https://nodejs.org/en) (prendre la version LTS)
 
@@ -6,7 +14,8 @@ Pour pouvoir créer un projet node et utiliser le gestionnaire de package npm il
 Nous allons devoir initialiser un dossier comme étant notre projet Node.
 
 ## Initialiser le projet
-Pour initialiser notre projet comme étant un projet Node, il faudra taper dans la console (Ctrl + J dans VSC) :
+Pour initialiser notre projet comme étant un projet Node, il faudra taper dans la console.\
+[Ctrl] + [J] dans VSC pour ouvrir la fenêtre console :
 ```cmd
 npm init
 ```
@@ -47,10 +56,12 @@ Nous devrons ensuite :
 
 Pour initialiser git dans le projet et le mettre sur gitlab(github) : 
 
-* Quand on fait un projet Node, il va être super important de ne jamais mettre certains fichiers/dossiers sur git. Nous avons donc besoin d'un fichier gitignore.
-    > Option 1 : Le faire à la main (mais vous devez penser à tous les fichiers à ignorer)
+* Quand on fait un projet Node, il va être super important de ne **jamais** mettre certains fichiers/dossiers sur git. Nous avons donc besoin d'un fichier **gitignore**.
+    > [!tip]
+    > **Option 1** : Le faire à la main (mais vous devez penser à tous les fichiers à ignorer)
 
-    > Option 2 : Installer une **extension** qui permet de créer des fichiers .gitignore en fonction du projet qui s'appelle [gitignore - Code Zombie](https://marketplace.visualstudio.com/items?itemName=codezombiech.gitignore). Tapez soit [Ctrl] + [Maj] + [P] soit [F1] et un menu apparait en haut de VSC, tapez gitignore dedans et une option **Add gitignore** apparait. Vous recherchez **Node** et vous cliquez dessus. Votre fichier .gitignore est apparu.
+    > [!tip]
+    > **Option 2** : Installer une **extension** qui permet de créer des fichiers .gitignore en fonction du projet qui s'appelle [gitignore - Code Zombie](https://marketplace.visualstudio.com/items?itemName=codezombiech.gitignore). Tapez soit [Ctrl] + [Maj] + [P] soit [F1] et un menu apparait en haut de VSC, tapez gitignore dedans et une option **Add gitignore** apparait. Vous recherchez **Node** et vous cliquez dessus. Votre fichier .gitignore est apparu.
 
 * initialiser le projet comme étant un repository git local 
 ```cmd
@@ -66,4 +77,53 @@ npm start
 ```
 qui ira exécuter la commande qui se trouve dans les scripts sur package.json qui s'appelle start.
 
+## Installer les dépendances d'un projet
+Pour créer le fichier node_modules avec toutes les dépendances du projet
+```
+npm install
+```
+ou
+```
+npm i
+```
+
 ## Créer un serveur Node :
+Dans notre app.js
+```js
+// 1) Création du serveur
+// -> Import du module http
+const http = require('http');
+
+// -> Création du serveur
+const server = http.createServer();
+
+// 2) Écoute du serveur 
+server.listen(8080, () => {
+    console.log('Server started on Port 8080 !');
+});
+```
+
+## Intercepter toutes les requêtes qui passent
+Pour l'instant le serveur est créé mais nous n'interceptons les requêtes qui passent pour les traiter. Il va falloir le rajouter dans la création sur serveur.
+Dans le app.js, dans la fonction createServer() on écrit :
+```js
+const server = http.createServer((req, res) => {
+    //req est un objet contenant des infos sur la requête qui arrive dans notre serveur
+    //res est un objet qui représente la réponse que va renvoyer notre serveur
+    console.log(req.url); /* affiche l'url de la requête qui vient d'arriver*/
+    console.log(req.method); /* affiche la méthode de la requête qui vient d'arriver*/
+});
+```
+
+<hr>
+
+# Annexes
+## Configurer cmd comme console par défaut
+Sur VSC, cliquez sur le V dans la console :
+<img width="80%" src="./documentation/console1.png" />
+
+Choisissez Setup Default Profile :
+<img width="80%" src="./documentation/console2.png" />
+
+Choisissez Command Prompt comme console par défaut :
+<img width="80%" src="./documentation/console3.png" />
